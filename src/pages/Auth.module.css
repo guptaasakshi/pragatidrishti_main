@@ -1,0 +1,509 @@
+/* Auth.module.css — PRAGATI 2.0 Login / Signup
+   Glass-morphism transparent design matching landing page BG */
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background:
+        linear-gradient(155deg, rgba(8, 16, 40, 0.96) 0%, rgba(15, 32, 80, 0.92) 50%, rgba(20, 50, 120, 0.90) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%230a1628'/%3E%3Cellipse cx='400' cy='300' rx='350' ry='250' fill='%23112a5e' opacity='0.7'/%3E%3Cellipse cx='650' cy='150' rx='220' ry='190' fill='%231a3a7a' opacity='0.5'/%3E%3Cellipse cx='120' cy='480' rx='200' ry='160' fill='%230d2148' opacity='0.6'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated background grid */
+.bgGrid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(79, 126, 248, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 126, 248, 0.07) 1px, transparent 1px);
+    background-size: 55px 55px;
+    animation: gridMove 20s linear infinite;
+    z-index: 0;
+}
+
+@keyframes gridMove {
+    0% {
+        background-position: 0 0
+    }
+
+    100% {
+        background-position: 55px 55px
+    }
+}
+
+/* Floating blobs */
+.blob1 {
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: floatBlob 10s ease-in-out infinite;
+    z-index: 0;
+}
+
+.blob2 {
+    position: absolute;
+    bottom: -10%;
+    left: -5%;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(79, 126, 248, 0.14) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: floatBlob 13s ease-in-out infinite reverse;
+    z-index: 0;
+}
+
+.blob3 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    margin: -150px 0 0 -150px;
+    animation: floatBlob 18s ease-in-out infinite 2s;
+    z-index: 0;
+}
+
+@keyframes floatBlob {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1)
+    }
+
+    50% {
+        transform: translateY(-20px) scale(1.05)
+    }
+}
+
+/* Scan line */
+.scanLine {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.4), rgba(249, 115, 22, 0.7), rgba(249, 115, 22, 0.4), transparent);
+    animation: scanDown 8s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+    filter: blur(0.5px);
+}
+
+@keyframes scanDown {
+    0% {
+        top: -2px;
+        opacity: 0
+    }
+
+    8% {
+        opacity: 1
+    }
+
+    92% {
+        opacity: 1
+    }
+
+    100% {
+        top: 100%;
+        opacity: 0
+    }
+}
+
+/* ── CARD — Glass morphism, transparent ── */
+.card {
+    background: rgba(255, 255, 255, 0.07);
+    width: 100%;
+    max-width: 440px;
+    border-radius: 22px;
+    padding: 2.5rem;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    animation: cardIn 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.cardWide {
+    max-width: 540px;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+    }
+}
+
+/* Logo row */
+.logoRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.emblem {
+    height: 52px;
+    filter: brightness(0) invert(1) opacity(0.9);
+}
+
+.logoTitle {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.3px;
+}
+
+.logoSub {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.45);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 1px;
+}
+
+/* Card header */
+.cardHd {
+    margin-bottom: 1.5rem;
+}
+
+.cardTitle {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.cardSub {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Alerts */
+.alertError {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(220, 38, 38, 0.15);
+    color: #fca5a5;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+    font-size: 0.875rem;
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0)
+    }
+
+    25% {
+        transform: translateX(-5px)
+    }
+
+    75% {
+        transform: translateX(5px)
+    }
+}
+
+.alertSuccess {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(22, 163, 74, 0.15);
+    color: #86efac;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+    font-size: 0.875rem;
+    border: 1px solid rgba(22, 163, 74, 0.3);
+}
+
+/* Form */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.inputWrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.inputIcon {
+    position: absolute;
+    left: 12px;
+    font-size: 0.9rem;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.input {
+    width: 100%;
+    padding: 0.75rem 0.875rem 0.75rem 2.5rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.07);
+    transition: all 0.2s;
+    font-family: inherit;
+    outline: none;
+    backdrop-filter: blur(8px);
+}
+
+.input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.input:focus {
+    border-color: rgba(249, 115, 22, 0.6);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+.eyeBtn {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 4px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.eyeBtn:hover {
+    color: #fff;
+}
+
+.roleNote {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid;
+    margin-top: 4px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Submit button */
+.submitBtn {
+    width: 100%;
+    background: linear-gradient(135deg, #f97316, #ea6c0c);
+    color: #fff;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 11px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    margin-top: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.submitBtn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+}
+
+.submitBtn:hover:not(:disabled)::after {
+    transform: translateX(100%);
+}
+
+.submitBtn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #fb923c, #f97316);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.5);
+}
+
+.submitBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Spinner */
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+/* Demo row */
+.demoRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.demoLabel {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.demoChip {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(249, 115, 22, 0.12);
+    color: #fb923c;
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: inherit;
+}
+
+.demoChip:hover {
+    background: #f97316;
+    color: #fff;
+    border-color: #f97316;
+}
+
+/* Role guide */
+.roleGuide {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.roleGuideTitle {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.35);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+}
+
+.roleGuideGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+.roleGuideItem {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.55);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.footerLink {
+    color: #fb923c;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.footerLink:hover {
+    text-decoration: underline;
+    color: #fdba74;
+}
+
+/* Select dropdown styling */
+.input option {
+    background: #0f2044;
+    color: #fff;
+}
+
+@media (max-width: 540px) {
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .roleGuideGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 1.75rem;
+    }
+}

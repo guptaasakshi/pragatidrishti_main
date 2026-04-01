@@ -1,0 +1,166 @@
+-- Pragati 2.0 Database Schema
+
+CREATE TABLE IF NOT EXISTS cities (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  state TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  password TEXT NOT NULL,
+  role TEXT NOT NULL CHECK(role IN ('ADMIN','MAIN_GOVT','GOVT_EMPLOYEE','CONTRACTOR','CITIZEN')),
+  city_id INTEGER REFERENCES cities(id),
+  status TEXT NOT NULL DEFAULT 'PENDING' CHECK(status IN ('PENDING','APPROVED','REJECTED')),
+  phone TEXT,
+  specialization TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS projects (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  description TEXT,
+  city_id INTEGER NOT NULL REFERENCES cities(id),
+  budget REAL NOT NULL,
+  start_date TEXT,
+  end_date TEXT,
+  bid_deadline TEXT,
+  status TEXT NOT NULL DEFAULT 'BIDDING' CHECK(status IN ('BIDDING','ASSIGNED','IN_PROGRESS','COMPLETED','ON_HOLD')),
+  category TEXT,
+  created_by INTEGER REFERENCES users(id),
+  assigned_contractor_id INTEGER REFERENCES users(id),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS bids (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  project_id INTEGER NOT NULL REFERENCES projects(id),
+  contractor_id INTEGER NOT NULL REFERENCES users(id),
+  amount REAL NOT NULL,
+  breakdown TEXT,
+  notes TEXT,
+  status TEXT NOT NULL DEFAULT 'PENDING' CHECK(status IN ('PENDING','APPROVED','REJECTED')),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE(project_id, contractor_id)
+);
+
+CREATE TABLE IF NOT EXISTS project_progress (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  project_id INTEGER NOT NULL REFERENCES projects(id),
+  contractor_id INTEGER NOT NULL REFERENCES users(id),
+  percentage INTEGER NOT NULL DEFAULT 0,
+  description TEXT,
+  photo_url TEXT,
+  bim_data TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS material_logs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  project_id INTEGER NOT NULL REFERENCES projects(id),
+  contractor_id INTEGER NOT NULL REFERENCES users(id),
+  item TEXT NOT NULL,
+  quantity REAL NOT NULL,
+  unit TEXT,
+  unit_price REAL NOT NULL,
+  total REAL NOT NULL,
+  dimensions TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS ai_verifications (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  project_id INTEGER NOT NULL REFERENCES projects(id),
+  ai_estimated_cost REAL NOT NULL,
+  contractor_claimed_cost REAL NOT NULL,
+  discrepancy_pct REAL NOT NULL,
+  details TEXT,
+  status TEXT DEFAULT 'FLAGGED' CHECK(status IN ('OK','FLAGGED','CRITICAL')),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS local_prices (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  city_id INTEGER NOT NULL REFERENCES cities(id),
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  item TEXT NOT NULL,
+  price REAL NOT NULL,
+  unit TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS price_surveys (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  city_id INTEGER NOT NULL REFERENCES cities(id),
+  item TEXT NOT NULL,
+  status TEXT DEFAULT 'ACTIVE' CHECK(status IN ('ACTIVE','COMPLETED')),
+  avg_price REAL,
+  response_count INTEGER DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS price_responses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  survey_id INTEGER NOT NULL REFERENCES price_surveys(id),
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  price REAL NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE(survey_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS complaints (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  city_id INTEGER NOT NULL REFERENCES cities(id),
+  category TEXT NOT NULL,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'OPEN' CHECK(status IN ('OPEN','IN_PROGRESS','RESOLVED','CLOSED')),
+  assigned_employee_id INTEGER REFERENCES users(id),
+  photo_url TEXT,
+  latitude REAL,
+  longitude REAL,
+  geo_address TEXT,
+  geo_verified TEXT DEFAULT 'PENDING' CHECK(geo_verified IN ('PENDING','VERIFIED','REJECTED','SUSPICIOUS')),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  resolved_at DATETIME
+);
+
+CREATE TABLE IF NOT EXISTS complaint_updates (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  complaint_id INTEGER NOT NULL REFERENCES complaints(id),
+  employee_id INTEGER REFERENCES users(id),
+  message TEXT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS feedbacks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  project_id INTEGER NOT NULL REFERENCES projects(id),
+  rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
+  comment TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  type TEXT NOT NULL,
+  title TEXT NOT NULL,
+  message TEXT,
+  read INTEGER NOT NULL DEFAULT 0,
+  data TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS contractor_stats (
+  contractor_id INTEGER PRIMARY KEY REFERENCES users(id),
+  projects_completed INTEGER DEFAULT 0,
+  avg_rating REAL DEFAULT 0,
+  total_value REAL DEFAULT 0,
+  on_time_pct REAL DEFAULT 100
+);

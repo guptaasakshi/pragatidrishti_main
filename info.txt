@@ -1,0 +1,93 @@
+Pragati 2.0 — Fix, Complete & Run
+Background
+The Pragati 2.0 full-stack platform is largely built. After a complete audit:
+
+✅ All 5 role dashboards exist (Admin, Main Govt, Govt Employee, Contractor, Citizen)
+✅ 10 backend API routes exist (auth, admin, projects, bids, complaints, ai, progress, leaderboard, notifications, feedback)
+✅ Schema + seed data covers 10 cities, 72 users, 20 projects, 20 complaints, 5 AI verifications
+✅ All packages installed (react-markdown, @google/generative-ai, etc.)
+Key bugs and gaps found that must be fixed:
+
+Proposed Changes
+Backend — Bug Fixes
+[MODIFY]
+ai.js
+Bug fix: Line 120 uses const { ...generativeai } = require(...) — this spread syntax does NOT work with CommonJS require(). Fix to: const generativeai = require('@google/generative-ai').
+Frontend — Missing Pages & Features
+[NEW]
+Leaderboard.jsx
+Dedicated leaderboard page showing all contractors ranked by: projects completed, avg rating, on-time %, and total value. Highlight current user's row.
+[MODIFY]
+ContractorDashboard.jsx
+Add Leaderboard route: { label: 'Leaderboard', path: '/contractor/leaderboard', icon: '🏆' }
+[NEW]
+SubmitFeedback.jsx
+Citizens can browse ongoing/completed projects in their city and submit 1–5 star ratings + comments. Uses POST /api/feedback and GET /api/feedback/project/:id.
+[MODIFY]
+CitizenDashboard.jsx
+Add SubmitFeedback route: { label: 'Project Feedback', path: '/citizen/feedback', icon: '⭐' }
+[NEW] Price Survey Response UI in CitizenOverview.jsx
+The "Answer" button in
+CitizenOverview.jsx
+ currently links to /citizen/chat instead of a real survey response. Fix it to open a modal with a price input that calls POST /api/ai/survey/:id/respond.
+[MODIFY]
+CitizenOverview.jsx
+Replace the broken "Answer" link-to-chat with an inline modal that submits the survey price.
+Data
+[MODIFY]
+seed.js
+No schema changes needed. Just re-run to get a clean database.
+Login Credentials (All passwords: password123)
+Role	Email	Name
+ADMIN	admin@pragati.gov.in	Admin
+MAIN_GOVT	maingov@pragati.gov.in	Main Government Office
+Govt Employee – Delhi	employee1@gov.pragati.in	Govt Employee Delhi
+Govt Employee – Mumbai	employee2@gov.pragati.in	Govt Employee Mumbai
+Govt Employee – Pune	employee3@gov.pragati.in	Govt Employee Pune
+Govt Employee – Lucknow	employee4@gov.pragati.in	Govt Employee Lucknow
+Govt Employee – Jaipur	employee5@gov.pragati.in	Govt Employee Jaipur
+Govt Employee – Bhopal	employee6@gov.pragati.in	Govt Employee Bhopal
+Govt Employee – Chennai	employee7@gov.pragati.in	Govt Employee Chennai
+Govt Employee – Kolkata	employee8@gov.pragati.in	Govt Employee Kolkata
+Govt Employee – Bengaluru	employee9@gov.pragati.in	Govt Employee Bengaluru
+Govt Employee – Hyderabad	employee10@gov.pragati.in	Govt Employee Hyderabad
+Contractor 1	contractor1@congov.mail.in	Contractor 1 – Road
+Contractor 2	contractor2@congov.mail.in	Contractor 2 – Bridge
+Contractor 3	contractor3@congov.mail.in	Contractor 3 – Building
+Contractor 4	contractor4@congov.mail.in	Contractor 4 – Water
+Contractor 5	contractor5@congov.mail.in	Contractor 5 – Drainage
+Contractor 6	contractor6@congov.mail.in	Contractor 6 – Electrical
+Contractor 7	contractor7@congov.mail.in	Contractor 7 – Public
+Contractor 8	contractor8@congov.mail.in	Contractor 8 – Highway
+Contractor 9	contractor9@congov.mail.in	Contractor 9 – Dam
+Contractor 10	contractor10@congov.mail.in	Contractor 10 – Railway
+Citizens (Delhi)	aarav1@gmail.com, vivaan1@gmail.com, aditya1@gmail.com, sai1@gmail.com, arjun1@gmail.com	—
+Citizens (Mumbai)	diya2@gmail.com, ananya2@gmail.com, priya2@gmail.com, neha2@gmail.com, riya2@gmail.com	—
+Citizens (Pune)	rohan3@gmail.com, kabir3@gmail.com, ishaan3@gmail.com, arnav3@gmail.com, krishna3@gmail.com	—
+(+ 7 more cities, same pattern)	...	All password: password123
+Verification Plan
+Automated: Re-seed Database
+bash
+cd e:\Pragti2.0\server
+node db/seed.js
+Expected output: ✅ Database seeded successfully!
+
+Start Backend
+bash
+cd e:\Pragti2.0\server
+node index.js
+Expected: 🚀 Pragati 2.0 Server running on http://localhost:5000
+
+Start Frontend
+bash
+cd e:\Pragti2.0
+npm run dev
+Expected: Vite dev server on http://localhost:5173
+
+Manual Login Tests (Browser)
+Open http://localhost:5173
+Login with admin@pragati.gov.in / password123 → Admin dashboard
+Login with maingov@pragati.gov.in / password123 → Govt dashboard
+Login with employee1@gov.pragati.in / password123 → Employee complaints view
+Login with contractor1@congov.mail.in / password123 → Contractor bid view
+Login with aarav1@gmail.com / password123 → Citizen dashboard + Pragati AI chat

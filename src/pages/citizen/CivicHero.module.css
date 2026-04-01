@@ -1,0 +1,379 @@
+/* CivicHero.module.css */
+.page {
+    padding: 1.5rem;
+}
+
+.hd {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.sub {
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.seasonBadge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: #fef3c7;
+    color: #d97706;
+    border: 1px solid #fde68a;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 220px 1fr 240px;
+    gap: 1.5rem;
+}
+
+/* Profile */
+.profileCol {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.avatarBig {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.userName {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.userSub {
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+.levelBadge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.xpRow {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+.xpTrack {
+    width: 100%;
+    height: 7px;
+    background: #f1f5f9;
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.xpFill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    border-radius: 100px;
+    transition: width 1s ease;
+}
+
+.statsTitle {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    align-self: flex-start;
+}
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+}
+
+.statCard {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+.statVal {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.statLbl {
+    font-size: 0.62rem;
+    color: #64748b;
+}
+
+/* Center */
+.centerCol {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.section {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+
+.sectionTitle {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #94a3b8;
+    margin-bottom: 1rem;
+}
+
+.badgesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.badgeCard {
+    border-radius: 10px;
+    padding: 0.875rem;
+    text-align: center;
+    border: 1.5px solid;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.badgeEarned {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.badgeLocked {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    opacity: 0.55;
+    filter: grayscale(1);
+}
+
+.badgeCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.badgeIcon {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.badgeName {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 2px;
+}
+
+.badgeDesc {
+    font-size: 0.62rem;
+    color: #64748b;
+}
+
+.missionCard {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    transition: all 0.2s;
+}
+
+.missionDone {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.missionCard:hover {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.missionTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 4px;
+}
+
+.missionTitle {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.missionXp {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #2563eb;
+    white-space: nowrap;
+}
+
+.missionDesc {
+    font-size: 0.72rem;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+}
+
+.missionTrack {
+    height: 5px;
+    background: #e2e8f0;
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 3px;
+}
+
+.missionFill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 100px;
+    transition: width 0.8s;
+}
+
+.missionProg {
+    font-size: 0.65rem;
+    color: #94a3b8;
+}
+
+/* Right / Leaderboard */
+.rightCol {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+
+.lbRow {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.lbRow:last-child {
+    border-bottom: none;
+}
+
+.lbRank {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #94a3b8;
+    min-width: 18px;
+}
+
+.lbAvatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.lbName {
+    flex: 1;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.lbXp {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #94a3b8;
+}
+
+.lbYou .lbAvatar {
+    background: #2563eb;
+    color: #fff;
+}
+
+.lbNameYou {
+    color: #2563eb !important;
+    font-weight: 700 !important;
+}
+
+.lbXpYou {
+    color: #2563eb !important;
+}
+
+.rewardNote {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 9px;
+    padding: 0.75rem;
+    margin-top: 1rem;
+}
+
+.rewardTitle {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 3px;
+}
+
+.rewardDesc {
+    font-size: 0.7rem;
+    color: #78350f;
+    line-height: 1.5;
+}
+
+@media(max-width:900px) {
+    .grid {
+        grid-template-columns: 1fr
+    }
+
+    .badgesGrid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+}

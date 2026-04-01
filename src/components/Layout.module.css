@@ -1,0 +1,571 @@
+/* Layout.module.css — PRAGATI 2.0 Dashboard Shell */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f4f6f9;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+    background: #fff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    z-index: 200;
+    transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s;
+    overflow: hidden;
+}
+
+.sidebarOpen {
+    width: 256px;
+    box-shadow: 0 0 0 0 transparent;
+}
+
+.sidebarClosed {
+    width: 64px;
+}
+
+/* Sidebar header */
+.sidebarHd {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem 0 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+    gap: 0.5rem;
+}
+
+.sidebarLogo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.sidebarEmblem {
+    height: 38px;
+    flex-shrink: 0;
+}
+
+.sidebarLogoTitle {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    white-space: nowrap;
+}
+
+.sidebarLogoSub {
+    font-size: 0.58rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebarToggle {
+    background: none;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.sidebarToggle:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+/* Nav */
+.nav {
+    flex: 1;
+    padding: 0.75rem 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 1.25rem;
+    color: #64748b;
+    font-weight: 500;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: all 0.18s;
+    white-space: nowrap;
+    position: relative;
+    border-left: 3px solid transparent;
+}
+
+.navItem:hover {
+    background: #f1f5f9;
+    color: #1e3a8a;
+    text-decoration: none;
+    border-left-color: #bfdbfe;
+}
+
+.navActive {
+    background: #eff6ff !important;
+    color: #1e3a8a !important;
+    border-left-color: #2563eb !important;
+    font-weight: 700 !important;
+}
+
+.navIcon {
+    font-size: 1.1rem;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.navLabel {
+    flex: 1;
+}
+
+/* Quick links */
+.quickLinks {
+    padding: 0.5rem 0.75rem 0.75rem;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 0.5rem;
+}
+
+.quickLinksTitle {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    padding: 0.4rem 0.5rem 0.5rem;
+}
+
+.quickLink {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    background: none;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: left;
+    font-family: inherit;
+    margin-bottom: 5px;
+}
+
+.quickLink:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1e3a8a;
+}
+
+.quickBadge {
+    margin-left: auto;
+    font-size: 0.55rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 100px;
+    background: #2563eb;
+    color: #fff;
+}
+
+/* Sidebar footer */
+.sidebarFt {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+.sidebarUser {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.sidebarUserAvatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.sidebarUserName {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.sidebarUserRole {
+    font-size: 0.65rem;
+    color: #64748b;
+}
+
+.sidebarUserCity {
+    font-size: 0.65rem;
+    color: #2563eb;
+    font-weight: 500;
+}
+
+.logoutBtn {
+    width: 100%;
+    background: #fef2f2;
+    border: none;
+    border-radius: 8px;
+    color: #dc2626;
+    padding: 0.55rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logoutBtn:hover {
+    background: #fee2e2;
+}
+
+/* ── Main ── */
+.main {
+    flex: 1;
+    margin-left: 256px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Topbar */
+.topbar {
+    height: 70px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+}
+
+.topbarLeft {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.topbarMenu {
+    background: none;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.topbarMenu:hover {
+    background: #f1f5f9;
+}
+
+.topbarTitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.topbarRight {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.livePill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    color: #16a34a;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 100px;
+}
+
+.liveDot {
+    width: 5px;
+    height: 5px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: livePulse 2s infinite;
+}
+
+@keyframes livePulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1)
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.7)
+    }
+}
+
+.toolBtn {
+    width: 34px;
+    height: 34px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toolBtn:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+/* Profile dropdown */
+.profileWrap {
+    position: relative;
+}
+
+.profileBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 1px solid #e2e8f0;
+    border-radius: 100px;
+    padding: 4px 12px 4px 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.profileBtn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.profileAvatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.profileInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.profileName {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.profileRole {
+    font-size: 0.62rem;
+    color: #64748b;
+}
+
+.chevron {
+    font-size: 0.68rem;
+    color: #94a3b8;
+    transition: transform 0.2s;
+}
+
+.chevronUp {
+    transform: rotate(180deg);
+}
+
+.dropdown {
+    position: absolute;
+    top: calc(100%+10px);
+    right: 0;
+    width: 250px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    animation: dropIn 0.2s ease both;
+    z-index: 400;
+}
+
+@keyframes dropIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+.dropHd {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem 1.15rem;
+    background: #f8fafc;
+}
+
+.dropAvatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.dropName {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.dropEmail {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    margin-top: 1px;
+}
+
+.dropRoleBadge {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: #2563eb;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dropDivider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 2px 0;
+}
+
+.dropItem {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #374151;
+    padding: 10px 1.15rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.dropItem:hover {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.dropLogout {
+    color: #dc2626 !important;
+}
+
+.dropLogout:hover {
+    background: #fef2f2 !important;
+}
+
+/* Content */
+.content {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* Overlay pages */
+.overlayPage {
+    min-height: 100vh;
+    background: #f4f6f9;
+}
+
+.overlayHeader {
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1rem 2rem;
+}
+
+.overlayBack {
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: opacity 0.2s;
+}
+
+.overlayBack:hover {
+    opacity: 0.7;
+}
